@@ -1,0 +1,126 @@
+step1_collect_saas_info:
+  description: >
+    Extract and structure the following SaaS-specific information from user input:
+    1. Product name and core functionality
+    2. Problem it solves / Value proposition
+    3. Target customer segment (B2B/B2C, company size, industry)
+    4. Pricing model (freemium, tiered, usage-based, enterprise)
+    5. Current stage (idea, MVP, launched, scaling)
+    6. Tech stack (web app, mobile, API, integrations)
+    7. Budget for marketing
+    8. Geographic target markets
+    9. Key competitors
+    
+    User input: {user_input}
+    
+  expected_output: >
+    A detailed analysis of the SaaS product, including its name, core functionality, 
+    target customer segment, pricing model, current stage, tech stack, budget for marketing, 
+    geographic target markets, and key competitors. The output should be structured in 
+    JSON or markdown format and easy to digest for a marketing team.
+    
+  agent: saas_analyzer
+  output_file: output/saas_product_info.md
+
+
+step2_generate_saas_strategies:
+  description: >
+    Based on the SaaS product information provided in the context, research and generate 
+    7-15 SaaS-specific marketing strategies. Focus on:
+            
+    DIGITAL & CONTENT:
+    - SaaS SEO (targeting problem-solving keywords)
+    - Content marketing (blogs, case studies, comparison pages)
+    - Video marketing (product demos, tutorials)
+    - Webinar marketing
+            
+    PRODUCT-LED GROWTH:
+    - Free trial optimization
+    - Freemium model implementation
+    - In-app referral programs
+    - Product virality features
+            
+    COMMUNITY & PARTNERSHIPS:
+    - Developer community building
+    - Integration partnerships
+    - Affiliate programs
+    - Beta user programs
+            
+    PAID CHANNELS:
+    - Google Ads (search intent targeting)
+    - LinkedIn Ads (B2B focus)
+    - Retargeting campaigns
+    - Sponsored content
+            
+    PLATFORM-SPECIFIC:
+    - Product Hunt launch
+    - G2/Capterra/Trustpilot reviews
+    - AppSumo deals
+    - Software marketplace listings
+            
+    CUSTOMER SUCCESS:
+    - Email drip campaigns
+    - Onboarding email sequences
+    - Customer success content
+    - Churn reduction campaigns
+    
+    Perform web searches to find the latest 2024-2025 SaaS marketing trends.
+    Prioritize strategies based on the product stage and budget.
+
+  expected_output: >
+    A numbered list of 7-15 SaaS marketing strategies. Each strategy should include:
+    - Strategy name
+    - Brief description (2-3 sentences)
+    - Implementation difficulty (Low/Medium/High)
+    - Expected ROI timeline (Short/Medium/Long term)
+    - Estimated budget range
+    - Best suited for (product stage)
+    
+  context:
+    - step1_collect_saas_info
+  agent: saas_marketing_researcher
+  output_file: output/saas_marketing_strategies.md
+
+
+step3_get_saas_requirements:
+  description: >
+    For the selected SaaS marketing strategies:
+    
+    Using the SaaS product context from previous tasks, provide detailed requirements 
+    for EACH selected strategy:
+    (Legal, compliance, technical, and marketing)
+    
+    Perform web searches for the latest 2024-2025 SaaS compliance requirements.
+    Be specific to the product's industry and target markets.
+    
+  expected_output: >
+    A comprehensive compliance checklist organized by selected strategy. For each strategy, 
+    list all required documents, certifications, technical requirements, and compliance 
+    needs. Include links to relevant regulatory resources and templates where available.
+    
+  context:
+    - step1_collect_saas_info
+    - step2_generate_saas_strategies
+  agent: saas_compliance_agent
+  output_file: output/saas_compliance_requirements.md
+
+
+step4_create_saas_execution_plan:
+  description: >
+    Create a detailed SaaS go-to-market execution roadmap for the selected strategies: 
+  
+    Using the SaaS product information and compliance requirements from previous tasks, 
+    provide for each strategy:
+    Pre-launch, Launch, Growth phases, Metrics, Tools, and Timelines.
+
+  expected_output: >
+    A complete SaaS GTM execution plan structured by strategy and phase. Include 
+    specific action items, timelines, resource requirements, budget allocations, 
+    and success metrics.
+    
+  context:
+    - step1_collect_saas_info
+    - step2_generate_saas_strategies
+    - step3_get_saas_requirements
+  agent: saas_execution_planner
+  output_file: output/saas_execution_plan.md
